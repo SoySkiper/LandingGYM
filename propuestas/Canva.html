@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoobyy Gym - Tu mejor versión empieza hoy</title>
+    <meta name="description" content="Gym con atención personalizada en CDMX. Planes flexibles, sin clases grupales. ⭐ 4.5/5 - 62 reseñas. Estacionamiento y duchas incluidas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706'
+                        }
+                    },
+                    container: {
+                        center: true,
+                        padding: '1rem'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(29, 78, 216, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23374151" width="1200" height="800"/><g fill="%23ffffff" opacity="0.1"><circle cx="200" cy="200" r="100"/><circle cx="800" cy="300" r="150"/><circle cx="1000" cy="600" r="80"/></g></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .plan-card {
+            transition: all 0.3s ease;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-content.active {
+            max-height: 200px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">S</span>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">Scoobyy Gym</span>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-primary-500 transition-colors">Inicio</a>
+                    <a href="#planes" class="text-gray-700 hover:text-primary-500 transition-colors">Planes</a>
+                    <a href="#entrenadores" class="text-gray-700 hover:text-primary-500 transition-colors">Entrenadores</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-primary-500 transition-colors">Contacto</a>
+                </nav>
+                
+                <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <nav class="flex flex-col space-y-2">
+                    <a href="#inicio" class="text-gray-700 hover:text-primary-500 transition-colors py-2">Inicio</a>
+                    <a href="#planes" class="text-gray-700 hover:text-primary-500 transition-colors py-2">Planes</a>
+                    <a href="#entrenadores" class="text-gray-700 hover:text-primary-500 transition-colors py-2">Entrenadores</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-primary-500 transition-colors py-2">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero-bg min-h-[600px] flex items-center">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-white">
+                        <h1 class="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
+                            Tu mejor versión empieza hoy
+                        </h1>
+                        <p class="text-xl mb-8 text-blue-100">
+                            Planes flexibles y atención personalizada (sin clases grupales). 
+                            <span class="inline-flex items-center">
+                                ⭐ 4.5/5 — 62 reseñas
+                            </span>
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="tel:+525556313812" 
+                               class="bg-accent-500 hover:bg-accent-600 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors text-center">
+                                Llamar ahora
+                            </a>
+                            <a href="#planes" 
+                               class="bg-white/20 hover:bg-white/30 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors text-center backdrop-blur-sm">
+                                Ver planes
+                            </a>
+                        </div>
+                    </div>
+                    <div class="hidden lg:block">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-white">
+                            <div class="text-center">
+                                <div class="w-32 h-32 bg-white/20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <span class="text-4xl">💪</span>
+                                </div>
+                                <h3 class="text-xl font-semibold mb-2">Atención Personalizada</h3>
+                                <p class="text-blue-100">Sin clases grupales, enfoque 100% en ti</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <section class="bg-white py-6 border-b">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-600">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-yellow-500">⭐</span>
+                        <span class="font-semibold">4.5/5 (62 reseñas)</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span>✅</span>
+                        <span>Sin inscripción</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span>🚗</span>
+                        <span>Estacionamiento</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span>🚿</span>
+                        <span>Duchas/Lockers</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span>📶</span>
+                        <span>Wi-Fi</span>
+                    </div>
+                </div>
+                <p class="text-center text-xs text-gray-500 mt-2">
+                    Atendido por sus propietarios • 30 años de experiencia
+                </p>
+            </div>
+        </section>
+
+        <!-- Benefits Grid -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">¿Por qué elegir Scoobyy Gym?</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Más que un gym, somos tu equipo de apoyo para alcanzar tus objetivos de fitness
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Atención 1:1</h3>
+                        <p class="text-gray-600 text-sm">Rutinas personalizadas según tu nivel y objetivos específicos</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🏋️</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Equipo Completo</h3>
+                        <p class="text-gray-600 text-sm">Máquinas modernas y áreas libres para todos los tipos de entrenamiento</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🛡️</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Seguridad y Ética</h3>
+                        <p class="text-gray-600 text-sm">Ambiente profesional y seguro con supervisión constante</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm text-center">
+                        <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">👑</span>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">Cupo Limitado</h3>
+                        <p class="text-gray-600 text-sm">Mejor supervisión y atención personalizada para cada miembro</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Lo que dicen nuestros miembros</h2>
+                    <div class="flex items-center justify-center space-x-4 mb-6">
+                        <div class="flex text-yellow-500">
+                            <span>⭐⭐⭐⭐⭐</span>
+                        </div>
+                        <span class="text-gray-600">4.5/5 basado en 62 reseñas</span>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="testimonial-card p-6 rounded-xl">
+                        <div class="flex text-yellow-500 mb-4">⭐⭐⭐⭐⭐</div>
+                        <p class="text-gray-700 mb-4">"La atención personalizada es increíble. Don Chuy me ayudó a bajar 15kg en 6 meses con una rutina perfecta para mí."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gray-300 rounded-full mr-3"></div>
+                            <div>
+                                <p class="font-semibold">María González</p>
+                                <p class="text-sm text-gray-500">Miembro desde 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card p-6 rounded-xl">
+                        <div class="flex text-yellow-500 mb-4">⭐⭐⭐⭐⭐</div>
+                        <p class="text-gray-700 mb-4">"Excelente gym, muy limpio y con todo el equipo necesario. Los entrenadores son muy profesionales."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gray-300 rounded-full mr-3"></div>
+                            <div>
+                                <p class="font-semibold">Carlos Ruiz</p>
+                                <p class="text-sm text-gray-500">Miembro desde 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card p-6 rounded-xl">
+                        <div class="flex text-yellow-500 mb-4">⭐⭐⭐⭐⭐</div>
+                        <p class="text-gray-700 mb-4">"Me encanta que no hay clases grupales. Puedo entrenar a mi ritmo con la guía perfecta de Andrés."</p>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-gray-300 rounded-full mr-3"></div>
+                            <div>
+                                <p class="font-semibold">Ana Martínez</p>
+                                <p class="text-sm text-gray-500">Miembro desde 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Mini -->
+        <section id="planes" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Planes que se adaptan a ti</h2>
+                    <p class="text-gray-600">Sin inscripción, sin compromisos largos</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Plan Básico -->
+                    <div class="plan-card bg-white p-8 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-2">Plan Básico</h3>
+                        <div class="text-3xl font-bold text-primary-500 mb-6">$800<span class="text-lg text-gray-500">/mes</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Acceso completo al gym</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Rutina personalizada</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Duchas y lockers</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Estacionamiento</li>
+                        </ul>
+                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Elegir plan
+                        </button>
+                    </div>
+                    
+                    <!-- Plan Full -->
+                    <div class="plan-card bg-white p-8 rounded-xl shadow-sm relative border-2 border-primary-500">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-primary-500 text-white px-4 py-1 rounded-full text-sm font-semibold">Más elegido</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Plan Full</h3>
+                        <div class="text-3xl font-bold text-primary-500 mb-6">$1,200<span class="text-lg text-gray-500">/mes</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Todo del plan básico</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Seguimiento nutricional</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Evaluaciones mensuales</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Asesoría por WhatsApp</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Acceso prioritario</li>
+                        </ul>
+                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Elegir plan
+                        </button>
+                    </div>
+                    
+                    <!-- Plan Anual -->
+                    <div class="plan-card bg-white p-8 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-2">Plan Anual</h3>
+                        <div class="text-3xl font-bold text-primary-500 mb-2">$10,800<span class="text-lg text-gray-500">/año</span></div>
+                        <p class="text-sm text-green-600 mb-6">Ahorra $3,600 al año</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Todo del plan Full</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 2 meses gratis</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Congelamiento gratuito</li>
+                            <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Invitado mensual</li>
+                        </ul>
+                        <button class="w-full bg-primary-500 hover:bg-primary-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                            Elegir plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coaches Schedule -->
+        <section id="entrenadores" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Nuestros Entrenadores</h2>
+                    <p class="text-gray-600 mb-2">Profesionales certificados con más de 30 años de experiencia combinada</p>
+                    <p class="text-primary-600 font-semibold">Sin clases grupales, atención personalizada</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="bg-gray-50 p-6 rounded-xl text-center">
+                        <div class="w-20 h-20 bg-primary-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl">👨‍💼</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Don Chuy</h3>
+                        <p class="text-primary-600 font-semibold mb-2">6:00 - 11:00</p>
+                        <p class="text-gray-600 text-sm">Especialista en pérdida de peso y acondicionamiento físico general</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-xl text-center">
+                        <div class="w-20 h-20 bg-primary-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl">💪</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Andrés</h3>
+                        <p class="text-primary-600 font-semibold mb-2">11:00 - 17:00</p>
+                        <p class="text-gray-600 text-sm">Experto en hipertrofia muscular y fuerza funcional</p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-xl text-center">
+                        <div class="w-20 h-20 bg-primary-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-2xl">🏃‍♂️</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Juan</h3>
+                        <p class="text-primary-600 font-semibold mb-2">17:00 - 22:00</p>
+                        <p class="text-gray-600 text-sm">Especialista en rehabilitación y entrenamiento para adultos mayores</p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <a href="tel:+525556313812" class="bg-primary-500 hover:bg-primary-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors inline-block">
+                        Conocer más entrenadores
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Nuestras Instalaciones</h2>
+                    <p class="text-gray-600">Espacios amplios, limpios y completamente equipados</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="gallery-item cursor-pointer" onclick="openLightbox(0)">
+                        <div class="aspect-square bg-gray-300 rounded-lg overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center">
+                                <span class="text-white text-2xl">🏋️‍♂️</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item cursor-pointer" onclick="openLightbox(1)">
+                        <div class="aspect-square bg-gray-300 rounded-lg overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                                <span class="text-white text-2xl">💪</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item cursor-pointer" onclick="openLightbox(2)">
+                        <div class="aspect-square bg-gray-300 rounded-lg overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                                <span class="text-white text-2xl">🚿</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item cursor-pointer" onclick="openLightbox(3)">
+                        <div class="aspect-square bg-gray-300 rounded-lg overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                                <span class="text-white text-2xl">🏃‍♀️</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item cursor-pointer" onclick="openLightbox(4)">
+                        <div class="aspect-square bg-gray-300 rounded-lg overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-red-400 to-red-600 flex items-center justify-center">
+                                <span class="text-white text-2xl">🎯</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gallery-item cursor-pointer" onclick="openLightbox(5)">
+                        <div class="aspect-square bg-gray-300 rounded-lg overflow-hidden">
+                            <div class="w-full h-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
+                                <span class="text-white text-2xl">🚗</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lead Magnet Form -->
+        <section class="py-16 bg-primary-600">
+            <div class="container mx-auto px-4">
+                <div class="max-w-2xl mx-auto text-center text-white mb-8">
+                    <h2 class="text-3xl font-bold mb-4">¡Comienza tu transformación hoy!</h2>
+                    <p class="text-blue-100">Recibe una rutina personalizada gratuita y agenda tu primera sesión</p>
+                </div>
+                
+                <form id="leadForm" class="max-w-lg mx-auto bg-white p-8 rounded-xl shadow-lg">
+                    <div class="grid gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre completo *</label>
+                            <input type="text" id="nombre" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">WhatsApp *</label>
+                            <input type="tel" id="whatsapp" required 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                   placeholder="55 1234 5678">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email (opcional)</label>
+                            <input type="email" id="email" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Objetivo principal *</label>
+                            <select id="objetivo" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                <option value="">Selecciona tu objetivo</option>
+                                <option value="bajar-grasa">Bajar grasa corporal</option>
+                                <option value="ganar-musculo">Ganar músculo</option>
+                                <option value="salud-general">Mejorar salud general</option>
+                                <option value="fuerza">Aumentar fuerza</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Horario preferido *</label>
+                            <select id="horario" required 
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                                <option value="">Selecciona tu horario</option>
+                                <option value="matutino">Matutino (6:00-11:00)</option>
+                                <option value="vespertino">Vespertino (11:00-17:00)</option>
+                                <option value="nocturno">Nocturno (17:00-22:00)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <input type="checkbox" id="privacidad" required 
+                                   class="mt-1 mr-3 w-4 h-4 text-primary-500 border-gray-300 rounded focus:ring-primary-500">
+                            <label for="privacidad" class="text-sm text-gray-600">
+                                Acepto el tratamiento de mis datos personales según la política de privacidad *
+                            </label>
+                        </div>
+                        
+                        <button type="submit" id="submitBtn"
+                                class="w-full bg-primary-500 hover:bg-primary-600 text-white py-4 rounded-lg font-semibold text-lg transition-colors">
+                            Recibir rutina gratuita
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Location & Hours -->
+        <section id="contacto" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Visítanos</h2>
+                    <p class="text-gray-600">Estamos ubicados en La Magdalena Contreras, CDMX</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                    <!-- Location Info -->
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">📍 Dirección</h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Av. San Jerónimo 2178, Pueblo Nuevo Alto<br>
+                                La Magdalena Contreras, 10640<br>
+                                Ciudad de México, CDMX, Mexico
+                            </p>
+                            <a href="https://maps.app.goo.gl/WUCmZG1odW79Ks8RA" target="_blank" 
+                               class="inline-block mt-2 text-primary-500 hover:text-primary-600 font-semibold">
+                                Ver en Google Maps →
+                            </a>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">📞 Contacto</h3>
+                            <a href="tel:+525556313812" 
+                               class="text-2xl font-bold text-primary-500 hover:text-primary-600 transition-colors">
+                                (55) 5631-3812
+                            </a>
+                            <p class="text-gray-600 mt-2">Llámanos para agendar tu visita</p>
+                        </div>
+                        
+                        <!-- Hours Block -->
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">🕒 Horarios</h3>
+                            <div class="bg-gray-50 p-6 rounded-lg">
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-semibold">Lunes - Viernes</span>
+                                        <span class="text-primary-600 font-semibold">6:00 - 22:00</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-semibold">Sábado</span>
+                                        <span class="text-primary-600 font-semibold">8:00 - 12:00</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-semibold">Domingo</span>
+                                        <span class="text-red-500 font-semibold">Cerrado</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Map -->
+                    <div>
+                        <div class="bg-gray-200 rounded-lg overflow-hidden h-96">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3765.8!2d-99.2!3d19.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDE4JzAwLjAiTiA5OcKwMTInMDAuMCJX!5e0!3m2!1ses!2smx!4v1"
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Preguntas Frecuentes</h2>
+                    <p class="text-gray-600">Resolvemos tus dudas más comunes</p>
+                </div>
+                
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <div class="bg-white rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-50 focus:outline-none flex justify-between items-center"
+                                onclick="toggleFaq(0)">
+                            ¿Tienen clases grupales?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-content px-6 pb-4">
+                            <p class="text-gray-700">No, en Scoobyy Gym no manejamos clases grupales. Nuestro enfoque es 100% personalizado. Cada miembro recibe atención individual según sus objetivos específicos y nivel de condición física.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-50 focus:outline-none flex justify-between items-center"
+                                onclick="toggleFaq(1)">
+                            ¿Puedo congelar mi membresía?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-content px-6 pb-4">
+                            <p class="text-gray-700">Sí, ofrecemos la opción de congelar tu membresía por motivos justificados como viajes, enfermedad o situaciones personales. Los miembros del plan anual tienen congelamiento gratuito incluido.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-50 focus:outline-none flex justify-between items-center"
+                                onclick="toggleFaq(2)">
+                            ¿Hay estacionamiento disponible?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-content px-6 pb-4">
+                            <p class="text-gray-700">Sí, contamos con estacionamiento gratuito para todos nuestros miembros. Es uno de los beneficios incluidos en todas nuestras membresías sin costo adicional.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-50 focus:outline-none flex justify-between items-center"
+                                onclick="toggleFaq(3)">
+                            ¿Pueden armarme una rutina según mi nivel?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-content px-6 pb-4">
+                            <p class="text-gray-700">Absolutamente. Todos nuestros entrenadores están certificados para crear rutinas personalizadas. Evaluamos tu condición física actual, objetivos y limitaciones para diseñar el programa perfecto para ti.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-50 focus:outline-none flex justify-between items-center"
+                                onclick="toggleFaq(4)">
+                            ¿Qué formas de pago aceptan?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-content px-6 pb-4">
+                            <p class="text-gray-700">Aceptamos efectivo, tarjetas de débito y crédito, transferencias bancarias y pagos por aplicaciones móviles. También ofrecemos planes de pago flexibles para membresías anuales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">S</span>
+                        </div>
+                        <span class="text-xl font-bold">Scoobyy Gym</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Tu mejor versión empieza hoy. Atención personalizada sin clases grupales.</p>
+                    <p class="text-gray-400">Hecho con ❤️ en CDMX</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Enlaces</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Política de Privacidad</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Términos y Condiciones</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Aviso Legal</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Contacto</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Av. San Jerónimo 2178</p>
+                        <p>La Magdalena Contreras, CDMX</p>
+                        <a href="tel:+525556313812" class="block bg-accent-500 hover:bg-accent-600 text-white px-4 py-2 rounded-lg font-semibold transition-colors text-center mt-4">
+                            Llamar ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Scoobyy Gym. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <div class="relative max-w-4xl max-h-full">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white text-4xl z-10 hover:text-gray-300">×</button>
+            <div id="lightboxContent" class="bg-white rounded-lg overflow-hidden">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // FAQ toggle
+        function toggleFaq(index) {
+            const contents = document.querySelectorAll('.faq-content');
+            const icons = document.querySelectorAll('.faq-icon');
+            
+            contents[index].classList.toggle('active');
+            icons[index].textContent = contents[index].classList.contains('active') ? '−' : '+';
+        }
+
+        // Gallery lightbox
+        const galleryImages = [
+            { title: 'Área de Pesas', content: '🏋️‍♂️ Zona completa de pesas libres y máquinas' },
+            { title: 'Área Cardiovascular', content: '💪 Equipos de cardio de última generación' },
+            { title: 'Duchas y Lockers', content: '🚿 Instalaciones limpias y modernas' },
+            { title: 'Área Funcional', content: '🏃‍♀️ Espacio para entrenamiento funcional' },
+            { title: 'Zona de Estiramiento', content: '🎯 Área dedicada para calentamiento y estiramiento' },
+            { title: 'Estacionamiento', content: '🚗 Estacionamiento gratuito para miembros' }
+        ];
+
+        function openLightbox(index) {
+            const lightbox = document.getElementById('lightbox');
+            const content = document.getElementById('lightboxContent');
+            const image = galleryImages[index];
+            
+            content.innerHTML = `
+                <div class="p-8 text-center">
+                    <div class="w-32 h-32 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full mx-auto mb-6 flex items-center justify-center">
+                        <span class="text-4xl text-white">${image.content.split(' ')[0]}</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">${image.title}</h3>
+                    <p class="text-gray-600">${image.content}</p>
+                </div>
+            `;
+            
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Lead form handling
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+            
+            // Show loading state
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+            
+            // Collect form data
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                email: document.getElementById('email').value,
+                objetivo: document.getElementById('objetivo').value,
+                horario: document.getElementById('horario').value,
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Track conversion
+                console.log('Lead submitted:', formData);
+                
+                // Show success message
+                alert('¡Gracias! Te contactaremos pronto con tu rutina personalizada.');
+                
+                // Reset form
+                this.reset();
+                
+            } catch (error) {
+                console.error('Error submitting lead:', error);
+                alert('Hubo un error. Por favor intenta de nuevo o llámanos directamente.');
+            } finally {
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close lightbox on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // Close lightbox on background click
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97bda9d0a7f914af',t:'MTc1NzMyNjMwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
